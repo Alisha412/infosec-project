@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1020;
+    color: #ffffff;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111a30;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #111a30, #292052);
+}
+
+.tagline {
+    color: #a78bfa;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p:not(.tagline) {
+    color: #cbd5e1;
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    background: #8b5cf6;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #6d28d9;
+    transform: translateY(-3px);
+}
+
+/* Cipher Cards */
+
+.ciphers {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.ciphers h2,
+.workspace h2,
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #9ca3af;
+    margin-bottom: 40px;
+}
+
+.cipher-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.cipher-card {
+    background: #151f36;
+    padding: 30px;
+    border: 1px solid #303c59;
+    border-radius: 14px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.cipher-card:hover {
+    transform: translateY(-7px);
+    border-color: #a78bfa;
+}
+
+.cipher-card h3 {
+    color: #c4b5fd;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.cipher-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #6d28d9;
+}
+
+/* Encryption Workspace */
+
+.workspace {
+    background: #111a30;
+    margin: 20px 8%;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #303c59;
+}
+
+.workspace p {
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+.workspace label {
+    display: block;
+    margin: 20px 0 10px;
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+.workspace textarea,
+.workspace input {
+    width: 100%;
+    padding: 15px;
+    background: #0b1020;
+    color: white;
+    border: 1px solid #3b4763;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.workspace textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.workspace textarea:focus,
+.workspace input:focus {
+    border-color: #a78bfa;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+#result {
+    background: #0b1020;
+    border: 1px solid #3b4763;
+    padding: 20px;
+    border-radius: 8px;
+    color: #c4b5fd;
+    min-height: 55px;
+    overflow-wrap: anywhere;
+}
+
+/* About Section */
+
+.about {
+    text-align: center;
+    padding: 65px 10%;
+}
+
+.about p {
+    color: #cbd5e1;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* Footer */
+
+footer {
+    background: #111a30;
+    text-align: center;
+    padding: 25px;
+    color: #9ca3af;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .cipher-container {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace {
+        margin: 20px 4%;
+        padding: 22px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        width: 100%;
+    }
+}
