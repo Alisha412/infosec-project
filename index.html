@@ -1,690 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CipherVault | Crypto Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #121826;
-      --surface-2: #1a2234;
-      --border: #243044;
-      --text: #e6edf7;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --success: #22c55e;
-      --danger: #ef4444;
-      --accent: #8b5cf6;
-      --radius: 12px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 32px;
-      padding-top: 12px;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .logo-icon {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-    }
-
-    h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.25);
-    }
-
-    .card-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    select, input, textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 640px) {
-      .row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .algo-info {
-      background: rgba(59, 130, 246, 0.08);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      color: #93c5fd;
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 12px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      flex: 1;
-      min-width: 140px;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-
-    .btn-encrypt {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-encrypt:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-decrypt {
-      background: var(--accent);
-      color: white;
-    }
-
-    .btn-decrypt:hover {
-      background: #7c3aed;
-      transform: translateY(-1px);
-    }
-
-    .btn-clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      flex: 0 0 auto;
-      min-width: 100px;
-    }
-
-    .btn-clear:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .output-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      min-width: auto;
-      flex: none;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .copy-btn.copied {
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    #output {
-      background: #0d1320;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      min-height: 100px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      white-space: pre-wrap;
-      word-break: break-all;
-      color: #a5f3fc;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .error {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-top: 12px;
-      font-size: 0.875rem;
-      display: none;
-    }
-
-    .key-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLab | Cryptography System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">
-        <div class="logo-icon">🔐</div>
-        <h1>CipherVault</h1>
-      </div>
-      <p class="subtitle">Educational Cryptographic Laboratory • Encrypt & Decrypt</p>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Cipher<span>Lab</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#ciphers">Ciphers</a>
+            <a href="#workspace">Encrypt / Decrypt</a>
+            <a href="#about">About</a>
+        </nav>
     </header>
 
-    <div class="card">
-      <div class="card-title">Configuration</div>
-      
-      <div class="row">
-        <div>
-          <label for="algorithm">Select Algorithm</label>
-          <select id="algorithm">
-            <option value="caesar">1. Caesar Cipher</option>
-            <option value="vigenere">2. Vigenère Cipher</option>
-            <option value="playfair">3. Playfair Cipher</option>
-            <option value="railfence">4. Rail Fence Cipher</option>
-            <option value="affine">5. Affine Cipher</option>
-          </select>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <p class="tagline">INFORMATION SECURITY PROJECT</p>
+        <h1>Welcome to <span>CipherLab</span></h1>
+        <p>
+            Explore the world of cryptography through our interactive
+            encryption and decryption laboratory. Select an algorithm,
+            enter your message and key, and see how information is protected.
+        </p>
+        <a href="#ciphers" class="main-btn">Explore Ciphers</a>
+    </section>
+
+    <!-- Cipher Cards -->
+    <section class="ciphers" id="ciphers">
+        <h2>Our Cryptographic Algorithms</h2>
+        <p class="section-description">
+            Select an algorithm to start encryption and decryption.
+        </p>
+
+        <div class="cipher-container">
+
+            <div class="cipher-card">
+                <h3>1. Caesar Cipher</h3>
+                <p>
+                    A substitution cipher that shifts each letter
+                    by a fixed number of positions in the alphabet.
+                </p>
+                <button onclick="selectCipher('caesar')">
+                    Select Caesar
+                </button>
+            </div>
+
+            <div class="cipher-card">
+                <h3>2. Gronsfeld Cipher</h3>
+                <p>
+                    A polyalphabetic substitution cipher that uses
+                    a repeating numeric key to shift letters.
+                </p>
+                <button onclick="selectCipher('gronsfeld')">
+                    Select Gronsfeld
+                </button>
+            </div>
+
+            <div class="cipher-card">
+                <h3>3. Autokey Cipher</h3>
+                <p>
+                    A cipher that extends an initial keyword using
+                    plaintext letters to create its encryption key.
+                </p>
+                <button onclick="selectCipher('autokey')">
+                    Select Autokey
+                </button>
+            </div>
+
+            <div class="cipher-card">
+                <h3>4. Pollux Cipher</h3>
+                <p>
+                    A cipher that converts letters into Morse code
+                    and maps Morse symbols to numerical digits.
+                </p>
+                <button onclick="selectCipher('pollux')">
+                    Select Pollux
+                </button>
+            </div>
+
         </div>
-        <div>
-          <label for="key">Secret Key</label>
-          <input type="text" id="key" placeholder="Enter key..." autocomplete="off" />
-          <div class="key-hint" id="keyHint">Shift value (e.g. 3)</div>
+    </section>
+
+    <!-- Encryption Workspace -->
+    <section class="workspace" id="workspace">
+        <h2 id="cipher-title">Select a Cipher</h2>
+
+        <p id="cipher-description">
+            Choose any algorithm from the cards above to begin.
+        </p>
+
+        <label for="plainText">Plaintext / Ciphertext</label>
+        <textarea
+            id="plainText"
+            placeholder="Enter your message here..."
+        ></textarea>
+
+        <label for="cipherKey">Secret Key</label>
+        <input
+            type="text"
+            id="cipherKey"
+            placeholder="Select a cipher first..."
+            autocomplete="off"
+        >
+
+        <div class="action-buttons">
+            <button onclick="encryptText()">Encrypt</button>
+            <button onclick="decryptText()">Decrypt</button>
+            <button onclick="clearFields()">Clear</button>
         </div>
-      </div>
 
-      <div class="algo-info" id="algoInfo">
-        <strong>Caesar Cipher:</strong> Each letter is shifted by a fixed number of positions in the alphabet. Key is a number (shift).
-      </div>
-    </div>
+        <h3 style="margin-bottom: 12px; color: #c4b5fd;">
+            Result
+        </h3>
 
-    <div class="card">
-      <div class="card-title">Input</div>
-      <label for="inputText">Plaintext / Ciphertext</label>
-      <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
-      
-      <div class="buttons">
-        <button class="btn-encrypt" onclick="process(true)">Encrypt →</button>
-        <button class="btn-decrypt" onclick="process(false)">← Decrypt</button>
-        <button class="btn-clear" onclick="clearAll()">Clear</button>
-      </div>
+        <div id="result">
+            Your result will appear here.
+        </div>
+    </section>
 
-      <div class="error" id="errorBox"></div>
-    </div>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About CipherLab</h2>
+        <p>
+            CipherLab is an educational Information Security project
+            developed to demonstrate the working of cryptographic
+            algorithms. It provides an interactive platform for
+            understanding encryption and decryption through four
+            different techniques: Caesar, Gronsfeld, Autokey and Pollux.
+        </p>
+    </section>
 
-    <div class="card">
-      <div class="output-header">
-        <div class="card-title" style="margin:0">Result</div>
-        <button class="copy-btn" id="copyBtn" onclick="copyResult()">Copy</button>
-      </div>
-      <div id="output">Your encrypted / decrypted text will appear here...</div>
-    </div>
+    <!-- Footer -->
+    <footer>
+        <p>CipherLab | Information Security Class Project</p>
+        <p>Educational Cryptographic Laboratory</p>
+    </footer>
 
-    <div class="footer">
-      CipherVault • Built for InfoSec Class Project • Pure Client-Side Cryptography
-    </div>
-  </div>
-
-  <script>
-    // ====================== ALGORITHM DESCRIPTIONS ======================
-    const algoData = {
-      caesar: {
-        name: "Caesar Cipher",
-        desc: "Each letter is shifted by a fixed number of positions in the alphabet. Key is a number (shift).",
-        hint: "Shift value (e.g. 3)"
-      },
-      vigenere: {
-        name: "Vigenère Cipher",
-        desc: "Uses a keyword to shift letters. Each letter of the key determines the shift for the corresponding plaintext letter.",
-        hint: "Keyword (letters only, e.g. SECRET)"
-      },
-      playfair: {
-        name: "Playfair Cipher",
-        desc: "Digraph substitution cipher using a 5×5 key matrix. Encrypts pairs of letters. I and J are treated as the same.",
-        hint: "Keyword (letters only, e.g. MONARCHY)"
-      },
-      railfence: {
-        name: "Rail Fence Cipher",
-        desc: "A transposition cipher that writes the message in a zigzag pattern across a number of 'rails' and then reads it row by row.",
-        hint: "Number of rails (e.g. 3)"
-      },
-      affine: {
-        name: "Affine Cipher",
-        desc: "Each letter is mapped using the formula (a×x + b) mod 26. Key consists of two numbers a and b (a must be coprime with 26).",
-        hint: "Two numbers: a,b  (e.g. 5,8)  — a must be coprime with 26"
-      }
-    };
-
-    // ====================== UI UPDATES ======================
-    const algorithmSelect = document.getElementById('algorithm');
-    const keyInput = document.getElementById('key');
-    const keyHint = document.getElementById('keyHint');
-    const algoInfo = document.getElementById('algoInfo');
-    const errorBox = document.getElementById('errorBox');
-    const output = document.getElementById('output');
-
-    algorithmSelect.addEventListener('change', updateUI);
-
-    function updateUI() {
-      const algo = algorithmSelect.value;
-      const data = algoData[algo];
-      algoInfo.innerHTML = `<strong>${data.name}:</strong> ${data.desc}`;
-      keyHint.textContent = data.hint;
-      keyInput.value = '';
-      hideError();
-    }
-
-    function showError(msg) {
-      errorBox.style.display = 'block';
-      errorBox.textContent = msg;
-    }
-
-    function hideError() {
-      errorBox.style.display = 'none';
-    }
-
-    function clearAll() {
-      document.getElementById('inputText').value = '';
-      keyInput.value = '';
-      output.textContent = 'Your encrypted / decrypted text will appear here...';
-      hideError();
-    }
-
-    function copyResult() {
-      const text = output.textContent;
-      if (!text || text.includes('will appear here')) return;
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById('copyBtn');
-        btn.textContent = 'Copied!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = 'Copy';
-          btn.classList.remove('copied');
-        }, 1500);
-      });
-    }
-
-    // ====================== HELPER FUNCTIONS ======================
-    function cleanText(text) {
-      return text.toUpperCase().replace(/[^A-Z]/g, '');
-    }
-
-    function gcd(a, b) {
-      return b === 0 ? a : gcd(b, a % b);
-    }
-
-    function modInverse(a, m) {
-      a = ((a % m) + m) % m;
-      for (let x = 1; x < m; x++) {
-        if ((a * x) % m === 1) return x;
-      }
-      return null;
-    }
-
-    // ====================== 1. CAESAR CIPHER ======================
-    function caesar(text, shift, encrypt = true) {
-      shift = parseInt(shift);
-      if (isNaN(shift)) throw new Error("Caesar key must be a number (shift value).");
-      if (!encrypt) shift = -shift;
-
-      return text.split('').map(char => {
-        if (char.match(/[A-Za-z]/)) {
-          const base = char === char.toUpperCase() ? 65 : 97;
-          return String.fromCharCode(((char.charCodeAt(0) - base + shift + 26) % 26) + base);
-        }
-        return char;
-      }).join('');
-    }
-
-    // ====================== 2. VIGENÈRE CIPHER ======================
-    function vigenere(text, key, encrypt = true) {
-      key = cleanText(key);
-      if (!key) throw new Error("Vigenère key must contain at least one letter.");
-
-      let result = '';
-      let keyIndex = 0;
-
-      for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        if (char.match(/[A-Za-z]/)) {
-          const base = char === char.toUpperCase() ? 65 : 97;
-          const keyChar = key[keyIndex % key.length].charCodeAt(0) - 65;
-          const shift = encrypt ? keyChar : -keyChar;
-          result += String.fromCharCode(((char.charCodeAt(0) - base + shift + 26) % 26) + base);
-          keyIndex++;
-        } else {
-          result += char;
-        }
-      }
-      return result;
-    }
-
-    // ====================== 3. PLAYFAIR CIPHER ======================
-    function generatePlayfairMatrix(key) {
-      key = cleanText(key).replace(/J/g, 'I');
-      let matrix = [];
-      let used = new Set();
-
-      for (let char of key) {
-        if (!used.has(char)) {
-          used.add(char);
-          matrix.push(char);
-        }
-      }
-
-      for (let i = 0; i < 26; i++) {
-        const char = String.fromCharCode(65 + i);
-        if (char === 'J') continue;
-        if (!used.has(char)) {
-          used.add(char);
-          matrix.push(char);
-        }
-      }
-
-      const grid = [];
-      for (let i = 0; i < 5; i++) {
-        grid.push(matrix.slice(i * 5, i * 5 + 5));
-      }
-      return grid;
-    }
-
-    function findPosition(grid, char) {
-      char = char === 'J' ? 'I' : char;
-      for (let r = 0; r < 5; r++) {
-        for (let c = 0; c < 5; c++) {
-          if (grid[r][c] === char) return [r, c];
-        }
-      }
-      return null;
-    }
-
-    function playfair(text, key, encrypt = true) {
-      if (!key || !cleanText(key)) throw new Error("Playfair key must contain letters.");
-
-      const grid = generatePlayfairMatrix(key);
-      let prepared = cleanText(text).replace(/J/g, 'I');
-
-      // Prepare digraphs
-      let digraphs = [];
-      let i = 0;
-      while (i < prepared.length) {
-        let a = prepared[i];
-        let b = prepared[i + 1];
-
-        if (!b) {
-          digraphs.push([a, 'X']);
-          break;
-        }
-        if (a === b) {
-          digraphs.push([a, 'X']);
-          i++;
-        } else {
-          digraphs.push([a, b]);
-          i += 2;
-        }
-      }
-
-      let result = '';
-      for (let [a, b] of digraphs) {
-        const [r1, c1] = findPosition(grid, a);
-        const [r2, c2] = findPosition(grid, b);
-
-        if (r1 === r2) {
-          // Same row
-          result += grid[r1][(c1 + (encrypt ? 1 : 4)) % 5];
-          result += grid[r2][(c2 + (encrypt ? 1 : 4)) % 5];
-        } else if (c1 === c2) {
-          // Same column
-          result += grid[(r1 + (encrypt ? 1 : 4)) % 5][c1];
-          result += grid[(r2 + (encrypt ? 1 : 4)) % 5][c2];
-        } else {
-          // Rectangle
-          result += grid[r1][c2];
-          result += grid[r2][c1];
-        }
-      }
-      return result;
-    }
-
-    // ====================== 4. RAIL FENCE CIPHER ======================
-    function railFence(text, rails, encrypt = true) {
-      rails = parseInt(rails);
-      if (isNaN(rails) || rails < 2) throw new Error("Rail Fence key must be a number ≥ 2.");
-
-      // Remove spaces for processing but we can keep original structure simple
-      const clean = text.replace(/\s/g, '');
-      if (encrypt) {
-        const fence = Array.from({ length: rails }, () => []);
-        let rail = 0;
-        let direction = 1;
-
-        for (let char of clean) {
-          fence[rail].push(char);
-          rail += direction;
-          if (rail === 0 || rail === rails - 1) direction *= -1;
-        }
-        return fence.flat().join('');
-      } else {
-        // Decrypt
-        const len = clean.length;
-        const fence = Array.from({ length: rails }, () => Array(len).fill(null));
-        let rail = 0;
-        let direction = 1;
-
-        // Mark positions
-        for (let i = 0; i < len; i++) {
-          fence[rail][i] = '*';
-          rail += direction;
-          if (rail === 0 || rail === rails - 1) direction *= -1;
-        }
-
-        // Fill the fence
-        let index = 0;
-        for (let r = 0; r < rails; r++) {
-          for (let c = 0; c < len; c++) {
-            if (fence[r][c] === '*' && index < len) {
-              fence[r][c] = clean[index++];
-            }
-          }
-        }
-
-        // Read zigzag
-        let result = '';
-        rail = 0;
-        direction = 1;
-        for (let i = 0; i < len; i++) {
-          result += fence[rail][i];
-          rail += direction;
-          if (rail === 0 || rail === rails - 1) direction *= -1;
-        }
-        return result;
-      }
-    }
-
-    // ====================== 5. AFFINE CIPHER ======================
-    function affine(text, key, encrypt = true) {
-      const parts = key.split(',').map(s => s.trim());
-      if (parts.length !== 2) throw new Error("Affine key must be two numbers separated by comma (e.g. 5,8)");
-
-      const a = parseInt(parts[0]);
-      const b = parseInt(parts[1]);
-
-      if (isNaN(a) || isNaN(b)) throw new Error("Both a and b must be valid numbers.");
-      if (gcd(a, 26) !== 1) throw new Error("Value of 'a' must be coprime with 26 (possible values: 1,3,5,7,9,11,15,17,19,21,23,25)");
-
-      const aInv = modInverse(a, 26);
-
-      return text.split('').map(char => {
-        if (char.match(/[A-Za-z]/)) {
-          const base = char === char.toUpperCase() ? 65 : 97;
-          const x = char.charCodeAt(0) - base;
-          let y;
-          if (encrypt) {
-            y = (a * x + b) % 26;
-          } else {
-            y = (aInv * (x - b + 26)) % 26;
-          }
-          return String.fromCharCode(y + base);
-        }
-        return char;
-      }).join('');
-    }
-
-    // ====================== MAIN PROCESS ======================
-    function process(encrypt) {
-      hideError();
-      const algo = algorithmSelect.value;
-      const key = keyInput.value.trim();
-      const text = document.getElementById('inputText').value;
-
-      if (!text) {
-        showError("Please enter some text.");
-        return;
-      }
-      if (!key) {
-        showError("Please enter a key.");
-        return;
-      }
-
-      try {
-        let result = '';
-        switch (algo) {
-          case 'caesar':
-            result = caesar(text, key, encrypt);
-            break;
-          case 'vigenere':
-            result = vigenere(text, key, encrypt);
-            break;
-          case 'playfair':
-            result = playfair(text, key, encrypt);
-            break;
-          case 'railfence':
-            result = railFence(text, key, encrypt);
-            break;
-          case 'affine':
-            result = affine(text, key, encrypt);
-            break;
-        }
-        output.textContent = result;
-      } catch (err) {
-        showError(err.message);
-        output.textContent = 'Error occurred. Check the message above.';
-      }
-    }
-
-    // Initialize
-    updateUI();
-  </script>
+    <script src="script.js"></script>
 </body>
 </html>
